@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autoconhecimento com a Maga Violeta</title>
+
+    <!-- Google Fonts: Cormorant Garamond & Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        violeta: {
+                            deep: '#45115D',
+                            card: '#2C093D',
+                            abyss: '#180324',
+                            gold: '#B28B49',
+                            goldLight: '#D4AF37',
+                            pearl: '#FCF8FF',
+                            muted: '#D4C2DF'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'gold': '0 8px 30px -4px rgba(178, 139, 73, 0.38)',
+                        'mystic': '0 24px 64px -12px rgba(10, 1, 18, 0.92)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background: radial-gradient(circle at top center, #581776 0%, #45115D 38%, #2C093D 78%, #180324 100%);
+            color: #FCF8FF;
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .mystic-bg-pattern {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.08;
+            background-image:
+                radial-gradient(circle at 50% 18%, transparent 150px, #B28B49 151px, transparent 152px),
+                radial-gradient(circle at 50% 18%, transparent 275px, #D4AF37 276px, transparent 277px),
+                radial-gradient(circle at 50% 18%, transparent 400px, #B28B49 401px, transparent 402px);
+        }
+
+        .glass-panel {
+            background: linear-gradient(165deg, rgba(44, 9, 61, 0.88) 0%, rgba(24, 3, 36, 0.96) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(178, 139, 73, 0.32);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #B28B49 0%, #D4AF37 50%, #B28B49 100%);
+            background-size: 200% auto;
+            color: #180324;
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .btn-gold:hover {
+            background-position: right center;
+            transform: translateY(-1px);
+            box-shadow: 0 10px 30px -4px rgba(212, 175, 55, 0.5);
+        }
+        .btn-gold:active {
+            transform: scale(0.98);
+        }
+
+        .btn-outline-gold {
+            background: rgba(178, 139, 73, 0.1);
+            border: 1px solid rgba(178, 139, 73, 0.55);
+            color: #FCF8FF;
+            transition: all 0.3s ease;
+        }
+        .btn-outline-gold:hover {
+            background: rgba(178, 139, 73, 0.22);
+            border-color: #D4AF37;
+            transform: translateY(-1px);
+        }
+
+        .option-card {
+            background: rgba(252, 248, 255, 0.04);
+            border: 1px solid rgba(212, 194, 223, 0.18);
+            transition: all 0.25s ease;
+        }
+        .option-card:hover {
+            background: rgba(178, 139, 73, 0.14);
+            border-color: rgba(178, 139, 73, 0.6);
+            transform: translateY(-1px);
+        }
+        .option-card.selected {
+            background: linear-gradient(135deg, rgba(178, 139, 73, 0.32) 0%, rgba(212, 175, 55, 0.16) 100%);
+            border-color: #D4AF37;
+            box-shadow: 0 0 24px rgba(212, 175, 55, 0.22);
+        }
+
+        .product-card {
+            background: linear-gradient(160deg, rgba(44, 9, 61, 0.94) 0%, rgba(24, 3, 36, 0.98) 100%);
+            border: 1px solid rgba(178, 139, 73, 0.28);
+            transition: all 0.3s ease;
+        }
+        .product-card:hover {
+            border-color: rgba(212, 175, 55, 0.68);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px -8px rgba(178, 139, 73, 0.28);
+        }
+        .product-card.featured-alquimia {
+            background: linear-gradient(160deg, rgba(78, 19, 106, 0.92) 0%, rgba(24, 3, 36, 0.99) 100%);
+            border: 1.5px solid #D4AF37;
+            box-shadow: 0 14px 42px -10px rgba(212, 175, 55, 0.38);
+        }
+
+        .fade-slide-in {
+            animation: fadeSlideIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="flex flex-col justify-between min-h-screen relative selection:bg-violeta-gold selection:text-violeta-abyss">
+
+    <!-- Fundo Geométrico Sutil -->
+    <div class="mystic-bg-pattern" aria-hidden="true"></div>
+
+    <!-- Cabeçalho Discreto -->
+    <header class="relative z-10 w-full max-w-2xl mx-auto px-5 pt-7 pb-2 text-center">
+        <div class="flex items-center justify-center gap-3 text-violeta-gold tracking-[0.26em] uppercase text-xs font-semibold">
+            <span class="h-[1px] w-8 bg-gradient-to-r from-transparent to-violeta-gold/80"></span>
+            <span>MÉTODO MAGA VIOLETA</span>
+            <span class="h-[1px] w-8 bg-gradient-to-l from-transparent to-violeta-gold/80"></span>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="relative z-10 flex-1 flex items-center justify-center w-full max-w-2xl mx-auto px-4 py-4">
+
+        <!-- ===================================================================
+             1. TELA DE ABERTURA (DIRETA, MISTERIOSA E SEM PREÇOS)
+        ==================================================================== -->
+        <section id="screen-welcome" class="glass-panel rounded-3xl p-7 sm:p-11 w-full shadow-mystic fade-slide-in">
+            <div class="flex justify-center mb-5">
+                <div class="w-13 h-13 rounded-full border border-violeta-gold/60 flex items-center justify-center bg-violeta-abyss/90 shadow-gold p-3">
+                    <svg class="w-6 h-6 text-violeta-goldLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
+                    </svg>
+                </div>
+            </div>
+
+            <h1 class="font-serif text-3xl sm:text-5xl font-semibold text-center text-violeta-pearl leading-tight mb-3">
+                Autoconhecimento com a Maga Violeta
+            </h1>
+
+            <div class="h-[1px] w-20 mx-auto bg-gradient-to-r from-transparent via-violeta-gold/70 to-transparent mb-5"></div>
+
+            <p class="text-sm sm:text-base text-violeta-pearl/95 text-center leading-relaxed mb-7 max-w-md mx-auto font-normal">
+                Responda a 4 perguntas rápidas e descubra imediatamente qual energia predomina no seu momento atual — e o que ela revela sobre o seu jeito de agir, sentir e decidir.
+            </p>
+
+            <!-- Campo Opcional de Nome (100% Universal) -->
+            <div class="mb-7 max-w-md mx-auto">
+                <label for="user-name" class="block text-xs uppercase tracking-wider text-violeta-muted mb-2 ml-1">
+                    Seu nome ou apelido <span class="normal-case opacity-70">(opcional)</span>
+                </label>
+                <input
+                    type="text"
+                    id="user-name"
+                    placeholder="Ex: Alex, Cris, Sam..."
+                    class="w-full px-4 py-3.5 rounded-2xl bg-violeta-abyss/90 border border-violeta-gold/40 text-violeta-pearl placeholder-violeta-muted/45 text-sm focus:outline-none focus:border-violeta-goldLight transition-colors"
+                >
+            </div>
+
+            <div class="max-w-md mx-auto">
+                <button
+                    id="btn-start"
+                    type="button"
+                    class="btn-gold w-full py-4 px-6 rounded-2xl font-semibold text-sm sm:text-base tracking-wide shadow-gold cursor-pointer flex items-center justify-center gap-2"
+                >
+                    <span>Descobrir Meu Perfil Agora ✨</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             2. AS 4 PERGUNTAS COMPORTAMENTAIS (EMBARALHADAS E SEM GÊNERO)
+        ==================================================================== -->
+        <section id="screen-quiz" class="glass-panel rounded-3xl p-6 sm:p-10 w-full shadow-mystic hidden">
+            <div class="mb-6">
+                <div class="flex items-center justify-between text-xs text-violeta-muted mb-2.5">
+                    <button
+                        id="btn-back"
+                        type="button"
+                        class="flex items-center gap-1 text-violeta-muted/85 hover:text-violeta-goldLight transition-colors py-1 pr-2 cursor-pointer"
+                    >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                        </svg>
+                        <span>Voltar</span>
+                    </button>
+                    <span id="step-indicator" class="tracking-widest uppercase text-violeta-goldLight font-semibold">
+                        Pergunta 1 de 4
+                    </span>
+                </div>
+
+                <!-- Barra de Progresso -->
+                <div class="w-full h-1.5 bg-violeta-abyss/90 rounded-full overflow-hidden border border-violeta-gold/25">
+                    <div
+                        id="progress-bar"
+                        class="h-full bg-gradient-to-r from-violeta-gold to-violeta-goldLight transition-all duration-500 ease-out rounded-full"
+                        style="width: 25%;"
+                    ></div>
+                </div>
+            </div>
+
+            <div id="question-container">
+                <h2 id="question-title" class="font-serif text-2xl sm:text-3xl font-semibold text-violeta-pearl leading-snug mb-6">
+                    <!-- Preenchido via JS -->
+                </h2>
+
+                <div id="options-list" class="space-y-3">
+                    <!-- Preenchido via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             3. RESULTADO INSTANTÂNEO + PORCENTAGENS + VITRINE DE PRODUTOS
+        ==================================================================== -->
+        <section id="screen-result" class="w-full space-y-6 hidden">
+
+            <!-- CARTÃO 1: REVELAÇÃO DO ELEMENTO PREDOMINANTE -->
+            <div class="glass-panel rounded-3xl p-7 sm:p-10 shadow-mystic">
+                <p id="result-greeting" class="text-center text-xs sm:text-sm text-violeta-muted mb-2">
+                    <!-- Seu perfil predominante do momento é: -->
+                </p>
+
+                <h2 id="result-element-heading" class="font-serif text-2xl sm:text-4xl font-bold text-center text-violeta-goldLight leading-tight mb-3">
+                    <!-- Ex: ELEMENTO AR · Mente Ágil, Curiosa & Observadora -->
+                </h2>
+
+                <!-- Badge de Traços -->
+                <div class="flex justify-center mb-4">
+                    <span id="result-traits-badge" class="px-4 py-1.5 rounded-full bg-violeta-abyss/90 border border-violeta-gold/50 text-[11px] sm:text-xs uppercase tracking-[0.15em] text-violeta-goldLight font-semibold text-center">
+                        <!-- Ex: Curioso, ágil, comunicativo e observador -->
+                    </span>
+                </div>
+
+                <!-- Nota de Influência Secundária em caso de empate 50% / 50% -->
+                <p id="result-tie-note" class="text-center text-xs text-violeta-goldLight/90 font-medium mb-4 hidden">
+                    <!-- Ex: Com forte influência secundária de Fogo (50%) -->
+                </p>
+
+                <!-- Leitura Universal do Elemento Dominante -->
+                <div class="bg-violeta-abyss/75 border border-violeta-gold/30 rounded-2xl p-5 sm:p-6 mb-6">
+                    <p id="result-standardized-text" class="text-sm sm:text-[15px] text-violeta-pearl/95 leading-relaxed font-light">
+                        <!-- Texto universal do elemento predominante -->
+                    </p>
+                </div>
+
+                <!-- Distribuição em Porcentagem e Quantidade de Respostas -->
+                <div class="bg-violeta-abyss/90 border border-violeta-gold/35 rounded-2xl p-5">
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-1 mb-3 pb-2.5 border-b border-violeta-gold/15">
+                        <span class="text-[11px] uppercase tracking-[0.18em] text-violeta-goldLight font-semibold">
+                            Equilíbrio dos 4 Elementos no Seu Momento
+                        </span>
+                        <span class="text-[11px] text-violeta-muted/80">
+                            Porcentagem e respostas escolhidas
+                        </span>
+                    </div>
+
+                    <p id="result-summary-line" class="text-xs text-violeta-muted text-center mb-4 font-medium">
+                        <!-- Ex: Ar: 50% (2 respostas) · Fogo: 25% (1 resposta) · Água: 25% (1 resposta) · Terra: 0% (0 respostas) -->
+                    </p>
+
+                    <div id="percentage-bars" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <!-- Barras animadas via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARTÃO 2: PONTE DE CURIOSIDADE + VITRINE DE PRODUTOS -->
+            <div class="glass-panel rounded-3xl p-6 sm:p-10 shadow-mystic">
+                <div class="text-center mb-7">
+                    <span class="text-[11px] uppercase tracking-[0.22em] text-violeta-gold font-semibold">
+                        Aprofunde Sua Jornada
+                    </span>
+                    <h3 class="font-serif text-2xl sm:text-4xl font-semibold text-violeta-pearl leading-snug mt-1.5 mb-3">
+                        Essas 4 respostas revelaram o retrato do seu momento atual.
+                    </h3>
+                    <p class="text-xs sm:text-sm text-violeta-muted leading-relaxed max-w-xl mx-auto font-light">
+                        Agora imagine o que aparece quando abrimos o cálculo astronômico exato do minuto em que você nasceu. Escolha abaixo como deseja continuar sua descoberta com a Maga Violeta:
+                    </p>
+                </div>
+
+                <!-- OFERTA ESPECIAL EM DESTAQUE: ALQUIMIA PROFUNDA — R$ 147,00 -->
+                <article class="product-card featured-alquimia rounded-2xl p-6 sm:p-7 mb-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <span class="text-[10px] uppercase tracking-[0.16em] px-3 py-1 rounded-full bg-violeta-goldLight text-violeta-abyss font-bold">
+                            ✨ SUGESTÃO ESPECIAL DA MAGA VIOLETA · PROMOÇÃO
+                        </span>
+                        <span class="font-serif text-2xl sm:text-3xl font-bold text-violeta-goldLight">
+                            R$ 147,00
+                        </span>
+                    </div>
+                    <h4 class="font-serif text-2xl sm:text-3xl font-semibold text-violeta-pearl leading-snug mb-2">
+                        Alquimia Profunda
+                    </h4>
+                    <p class="text-xs sm:text-sm text-violeta-pearl/90 leading-relaxed mb-5 font-light">
+                        A jornada mais profunda da Maga Violeta: une a leitura escrita do seu mapa natal, a narração exclusiva da sua história em áudio e o mergulho nos seus aspectos mais marcantes.
+                    </p>
+                    <button
+                        type="button"
+                        data-product="Alquimia Profunda"
+                        data-price="R$ 147,00"
+                        class="btn-buy-product btn-gold w-full py-4 px-5 rounded-xl font-semibold text-xs sm:text-sm tracking-wide shadow-gold cursor-pointer flex items-center justify-center gap-2"
+                    >
+                        <span>Quero adquirir a Alquimia Profunda 💜</span>
+                    </button>
+                </article>
+
+                <!-- GRID DOS PRODUTOS OFICIAIS DO CATÁLOGO -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                    <!-- 1. Um Espelho do Meu Céu -->
+                    <article class="product-card rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-2">
+                                <h4 class="font-serif text-xl sm:text-2xl font-semibold text-violeta-pearl leading-snug">
+                                    Um Espelho do Meu Céu
+                                </h4>
+                                <div class="text-right flex-shrink-0">
+                                    <span class="font-serif text-xl font-bold text-violeta-goldLight block">
+                                        R$ 34,00
+                                    </span>
+                                    <span class="text-[10px] text-violeta-muted/80 block">
+                                        Valor de lançamento · regular R$ 43
+                                    </span>
+                                </div>
+                            </div>
+                            <p class="text-xs text-violeta-muted leading-relaxed mb-4 font-light">
+                                Leitura essencial do seu mapa natal em formato digital elegante, revelando seus 12 pontos principais e suas 5 conexões centrais.
+                            </p>
+                        </div>
+                        <button
+                            type="button"
+                            data-product="Um Espelho do Meu Céu"
+                            data-price="R$ 34,00 (lançamento · regular R$ 43)"
+                            class="btn-buy-product btn-outline-gold w-full py-3 px-4 rounded-xl font-semibold text-xs tracking-wide cursor-pointer text-center"
+                        >
+                            Quero Um Espelho do Meu Céu ✨
+                        </button>
+                    </article>
+
+                    <!-- 2. Combo Espelho + Voz -->
+                    <article class="product-card rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-2">
+                                <h4 class="font-serif text-xl sm:text-2xl font-semibold text-violeta-pearl leading-snug">
+                                    Combo Espelho + Voz
+                                </h4>
+                                <div class="text-right flex-shrink-0">
+                                    <span class="font-serif text-xl font-bold text-violeta-goldLight block">
+                                        R$ 46,00
+                                    </span>
+                                    <span class="text-[10px] text-violeta-muted/80 block">
+                                        Valor de lançamento · regular R$ 55
+                                    </span>
+                                </div>
+                            </div>
+                            <p class="text-xs text-violeta-muted leading-relaxed mb-4 font-light">
+                                A união da leitura escrita do seu mapa com a narração interpretativa exclusiva na voz da Violeta.
+                            </p>
+                        </div>
+                        <button
+                            type="button"
+                            data-product="Combo Espelho + Voz"
+                            data-price="R$ 46,00 (lançamento · regular R$ 55)"
+                            class="btn-buy-product btn-outline-gold w-full py-3 px-4 rounded-xl font-semibold text-xs tracking-wide cursor-pointer text-center"
+                        >
+                            Quero o Combo Espelho + Voz 💜
+                        </button>
+                    </article>
+
+                    <!-- 3. A Voz do Meu Espelho -->
+                    <article class="product-card rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-2">
+                                <h4 class="font-serif text-xl sm:text-2xl font-semibold text-violeta-pearl leading-snug">
+                                    A Voz do Meu Espelho
+                                </h4>
+                                <span class="font-serif text-xl font-bold text-violeta-goldLight flex-shrink-0">
+                                    R$ 67,00
+                                </span>
+                            </div>
+                            <p class="text-xs text-violeta-muted leading-relaxed mb-4 font-light">
+                                Narração exclusiva de 3 minutos traduzindo a essência e os movimentos do seu céu em linguagem viva para ouvir quando quiser.
+                            </p>
+                        </div>
+                        <button
+                            type="button"
+                            data-product="A Voz do Meu Espelho"
+                            data-price="R$ 67,00"
+                            class="btn-buy-product btn-outline-gold w-full py-3 px-4 rounded-xl font-semibold text-xs tracking-wide cursor-pointer text-center"
+                        >
+                            Quero A Voz do Meu Espelho 🎧
+                        </button>
+                    </article>
+
+                    <!-- 4. Quando Dois Espelhos se Encontram -->
+                    <article class="product-card rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-2">
+                                <h4 class="font-serif text-xl sm:text-2xl font-semibold text-violeta-pearl leading-snug">
+                                    Quando Dois Espelhos se Encontram
+                                </h4>
+                                <span class="font-serif text-xl font-bold text-violeta-goldLight flex-shrink-0">
+                                    R$ 67,00
+                                </span>
+                            </div>
+                            <p class="text-xs text-violeta-muted leading-relaxed mb-4 font-light">
+                                Leitura de sintonia entre dois mapas para compreender afinidades, pontos de atrito e trocas em relacionamentos ou parcerias.
+                            </p>
+                        </div>
+                        <button
+                            type="button"
+                            data-product="Quando Dois Espelhos se Encontram"
+                            data-price="R$ 67,00"
+                            class="btn-buy-product btn-outline-gold w-full py-3 px-4 rounded-xl font-semibold text-xs tracking-wide cursor-pointer text-center"
+                        >
+                            Quero a Leitura de Dois Espelhos 💫
+                        </button>
+                    </article>
+
+                    <!-- 5. As Aventuras do Meu Espelho Encantado -->
+                    <article class="product-card rounded-2xl p-5 sm:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex-1">
+                            <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1.5">
+                                <h4 class="font-serif text-xl sm:text-2xl font-semibold text-violeta-pearl leading-snug">
+                                    As Aventuras do Meu Espelho Encantado
+                                </h4>
+                                <span class="font-serif text-xl font-bold text-violeta-goldLight">
+                                    R$ 30,00 / capítulo
+                                </span>
+                            </div>
+                            <p class="text-xs text-violeta-muted leading-relaxed font-light">
+                                História bem-humorada e personalizada em áudio (estilo stand-up simbólico) sobre os traços mais marcantes do seu mapa.
+                            </p>
+                        </div>
+                        <button
+                            type="button"
+                            data-product="As Aventuras do Meu Espelho Encantado"
+                            data-price="R$ 30,00 / capítulo"
+                            class="btn-buy-product btn-outline-gold py-3 px-5 rounded-xl font-semibold text-xs tracking-wide cursor-pointer text-center flex-shrink-0"
+                        >
+                            Quero um Capítulo Encantado 🎭
+                        </button>
+                    </article>
+
+                </div>
+
+                <!-- Refazer Questionário -->
+                <div class="mt-7 text-center">
+                    <button
+                        id="btn-restart"
+                        type="button"
+                        class="text-xs text-violeta-muted/65 hover:text-violeta-goldLight underline underline-offset-4 transition-colors cursor-pointer"
+                    >
+                        Refazer as 4 Perguntas
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Rodapé Oficial e Engrenagem Discreta -->
+    <footer class="relative z-10 w-full max-w-2xl mx-auto px-5 py-7 text-center">
+        <div class="flex items-center justify-center gap-2 text-xs sm:text-sm text-violeta-muted font-light">
+            <span><strong class="font-semibold text-violeta-pearl">Método Maga Violeta</strong> · <em>Aqui a transformação acontece através do autoconhecimento.</em></span>
+            <button
+                id="btn-open-settings"
+                type="button"
+                title="Configurar WhatsApp e Planilha/E-mail"
+                aria-label="Configurar WhatsApp e Planilha/E-mail"
+                class="p-1.5 rounded-full text-violeta-muted/45 hover:text-violeta-goldLight hover:bg-violeta-gold/15 transition-colors cursor-pointer flex-shrink-0"
+            >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+            </button>
+        </div>
+    </footer>
+
+    <!-- =======================================================================
+         MODAL DE CONFIGURAÇÃO OCULTA (Engrenagem ⚙️)
+    ======================================================================== -->
+    <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+        <div class="glass-panel rounded-3xl p-6 sm:p-8 w-full max-w-lg shadow-mystic border border-violeta-gold/50 my-8 fade-slide-in">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-serif text-2xl font-semibold text-violeta-goldLight">
+                    Configuração do Link Oficial
+                </h3>
+                <button id="btn-close-settings" type="button" class="text-violeta-muted hover:text-violeta-pearl p-1 cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <p class="text-xs text-violeta-muted leading-relaxed mb-5">
+                Configure seu WhatsApp e a URL do Google Apps Script para registrar automaticamente todas as respostas na sua planilha do Google Drive e receber notificação por e-mail.
+            </p>
+
+            <div class="space-y-4">
+                <div>
+                    <label for="cfg-whatsapp" class="block text-[11px] uppercase tracking-wider text-violeta-goldLight mb-1.5">
+                        1. WhatsApp da Maga Violeta (55 + DDD + Número)
+                    </label>
+                    <input
+                        type="tel"
+                        id="cfg-whatsapp"
+                        placeholder="Ex: 5511999999999"
+                        class="w-full px-3.5 py-3 rounded-xl bg-violeta-abyss border border-violeta-gold/40 text-violeta-pearl text-sm focus:outline-none focus:border-violeta-goldLight"
+                    >
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label for="cfg-script-url" class="block text-[11px] uppercase tracking-wider text-violeta-goldLight">
+                            2. URL do Google Apps Script (/exec)
+                        </label>
+                        <button
+                            id="btn-copy-gas"
+                            type="button"
+                            class="text-[11px] text-violeta-goldLight underline hover:text-violeta-pearl cursor-pointer"
+                        >
+                            Copiar Código do Google Script 📋
+                        </button>
+                    </div>
+                    <input
+                        type="url"
+                        id="cfg-script-url"
+                        placeholder="https://script.google.com/macros/s/.../exec"
+                        class="w-full px-3.5 py-3 rounded-xl bg-violeta-abyss border border-violeta-gold/40 text-violeta-pearl text-xs focus:outline-none focus:border-violeta-goldLight"
+                    >
+                    <p class="text-[10px] text-violeta-muted/75 mt-1.5 leading-relaxed">
+                        No Google Planilhas: <strong>Extensões &gt; Apps Script</strong>, cole o código copiado, clique em <strong>Implantar &gt; Nova implantação &gt; App da Web</strong> (Quem pode acessar: <em>Qualquer pessoa</em>) e cole a URL gerada acima.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-6 flex flex-col sm:flex-row gap-2.5">
+                <button
+                    id="btn-save-local"
+                    type="button"
+                    class="py-3 px-4 rounded-xl border border-violeta-gold/55 text-violeta-goldLight hover:bg-violeta-gold/15 text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+                >
+                    Salvar Neste Aparelho
+                </button>
+                <button
+                    id="btn-copy-official-link"
+                    type="button"
+                    class="btn-gold flex-1 py-3 px-4 rounded-xl font-semibold text-xs sm:text-sm cursor-pointer shadow-gold"
+                >
+                    Salvar e Copiar Link Oficial 🔗
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificação Elegante -->
+    <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-3">
+        <div class="bg-violeta-abyss/95 border border-violeta-goldLight text-violeta-pearl px-5 py-3 rounded-full shadow-gold text-xs sm:text-sm font-medium flex items-center gap-2 whitespace-nowrap">
+            <span class="text-violeta-goldLight">✦</span>
+            <span id="toast-message">Link oficial copiado!</span>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. AS 4 PERGUNTAS COMPORTAMENTAIS (EMBARALHADAS E 100% NEUTRAS)
+        // =========================================================================
+        const QUIZ_QUESTIONS = [
+            {
+                id: 1,
+                question: "1. Diante de um imprevisto ou pressão no seu dia, qual é a sua reação imediata?",
+                // Ordem: Terra, Água, Fogo, Ar
+                options: [
+                    {
+                        element: "Terra",
+                        code: "1-Terra",
+                        text: "Analiso os fatos com calma, vejo o que é concreto e organizo o próximo passo prático."
+                    },
+                    {
+                        element: "Água",
+                        code: "1-Água",
+                        text: "Fico em silêncio primeiro para sentir o ambiente, absorver o impacto e entender o que está por trás."
+                    },
+                    {
+                        element: "Fogo",
+                        code: "1-Fogo",
+                        text: "Reajo na hora com energia, tomo a frente e busco resolver logo sem perder tempo."
+                    },
+                    {
+                        element: "Ar",
+                        code: "1-Ar",
+                        text: "Preciso conversar, trocar ideias e entender a lógica da situação para clarear a mente."
+                    }
+                ]
+            },
+            {
+                id: 2,
+                question: "2. Como funciona o seu ritmo mental na hora de tomar uma decisão importante?",
+                // Ordem: Ar, Fogo, Água, Terra
+                options: [
+                    {
+                        element: "Ar",
+                        code: "2-Ar",
+                        text: "Conecto várias possibilidades rápido, questiono padrões e decido pelo que faz mais sentido lógico."
+                    },
+                    {
+                        element: "Fogo",
+                        code: "2-Fogo",
+                        text: "Confio no meu impulso imediato e na coragem do momento — prefiro agir e ajustar no caminho."
+                    },
+                    {
+                        element: "Água",
+                        code: "2-Água",
+                        text: "Escuto minha intuição e os sinais sutis antes de me abrir ou tomar qualquer posição definitiva."
+                    },
+                    {
+                        element: "Terra",
+                        code: "2-Terra",
+                        text: "Avalio prós, contras e segurança no longo prazo antes de assumir qualquer compromisso."
+                    }
+                ]
+            },
+            {
+                id: 3,
+                question: "3. Nos vínculos e nas trocas afetivas, o que mais revela o seu jeito de se conectar?",
+                // Ordem: Água, Ar, Terra, Fogo
+                options: [
+                    {
+                        element: "Água",
+                        code: "3-Água",
+                        text: "Busco entrega verdadeira, profundidade emocional e lealdade silenciosa nos mínimos detalhes."
+                    },
+                    {
+                        element: "Ar",
+                        code: "3-Ar",
+                        text: "Valorizo conversa boa, leveza, liberdade de expressão e sintonia intelectual acima de tudo."
+                    },
+                    {
+                        element: "Terra",
+                        code: "3-Terra",
+                        text: "Demonstro cuidado com presença constante, atitudes concretas e apoio real no dia a dia."
+                    },
+                    {
+                        element: "Fogo",
+                        code: "3-Fogo",
+                        text: "Entrego intensidade, entusiasmo vivo e atitude direta — não tenho paciência para nada morno."
+                    }
+                ]
+            },
+            {
+                id: 4,
+                question: "4. Quando alguém cruza um limite importante seu, qual postura assume naturalmente?",
+                // Ordem: Fogo, Terra, Água, Ar
+                options: [
+                    {
+                        element: "Fogo",
+                        code: "4-Fogo",
+                        text: "Coloco meu limite na hora com firmeza e franqueza direta, sem engolir sapo."
+                    },
+                    {
+                        element: "Terra",
+                        code: "4-Terra",
+                        text: "Fecho a porta com serenidade e firmeza prática, cortando o que não se sustenta na realidade."
+                    },
+                    {
+                        element: "Água",
+                        code: "4-Água",
+                        text: "Observo tudo em silêncio, mapeio as intenções ocultas e me afasto de forma estratégica."
+                    },
+                    {
+                        element: "Ar",
+                        code: "4-Ar",
+                        text: "Tomo distância racional, analiso o comportamento da pessoa e sigo meu caminho sem drama."
+                    }
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // 2. LEITURAS UNIVERSAIS PADRONIZADAS POR ELEMENTO (100% NEUTRAS)
+        // =========================================================================
+        const ELEMENT_PROFILES = {
+            "Fogo": {
+                title: "ELEMENTO FOGO · Impulso Vivo, Coragem & Presença",
+                traits: "Intenso, vibrante, corajoso e de iniciativa imediata",
+                text: "Seu momento pede movimento, verdade e presença. Você não nasceu para viver no morno: quando algo faz sentido por dentro, você age com coragem, entusiasmo e iniciativa direta. Sua energia é dominante e magnética — você prefere arriscar e ajustar no caminho a ficar esperando condições perfeitas. O ponto de atenção do seu momento é a impaciência com ritmos lentos e o desgaste de tentar resolver tudo no impulso imediato."
+            },
+            "Terra": {
+                title: "ELEMENTO TERRA · Solidez, Clareza & Realização",
+                traits: "Estratégico, pé no chão, observador e realizador",
+                text: "Seu momento pede solidez, clareza e resultado concreto. Você tem um olhar observador, prático e pé no chão: antes de dar um passo, avalia o terreno, mede o esforço e busca o que realmente se sustenta no tempo. Sua postura transmite firmeza e confiabilidade, sem espaço para promessas vazias. O ponto de atenção do seu momento é carregar responsabilidade demais nos ombros ou demorar a soltar o controle quando algo sai do planejado."
+            },
+            "Ar": {
+                title: "ELEMENTO AR · Mente Ágil, Curiosa & Observadora",
+                traits: "Curioso, ágil, comunicativo e observador",
+                text: "Seu momento pede movimento mental, troca inteligente e liberdade. Você tem uma mente curiosa, ágil e observadora: diante de qualquer situação, seu primeiro reflexo é entender a lógica por trás das coisas, conectar ideias e arejar a cabeça. Você perde a paciência fácil com rodeios ou ambientes pesados. O ponto de atenção do seu momento é ficar tempo demais analisando cenários na cabeça e acabar dispersando energia antes de concluir o que importa."
+            },
+            "Água": {
+                title: "ELEMENTO ÁGUA · Profundidade, Intuição & Estratégia",
+                traits: "Profundo, intuitivo, reservado e estratégico",
+                text: "Seu momento pede profundidade, escuta interna e leitura sutil. Você tem um radar emocional apurado e uma postura mais reservada: antes de se expor, observa o ambiente, sente o que não foi dito e lê as entrelinhas com precisão. Quando cria vínculo, entrega presença verdadeira; quando percebe deslealdade, recua em silêncio e age de forma estratégica. O ponto de atenção do seu momento é absorver o clima ao redor e guardar emoções pesadas sem colocar limites claros."
+            }
+        };
+
+        // =========================================================================
+        // 3. CÓDIGO DO GOOGLE APPS SCRIPT (Planilha no Drive + E-mail Automático)
+        // =========================================================================
+        const GOOGLE_APPS_SCRIPT_CODE = `function doPost(e) {
+  try {
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    var data = JSON.parse(e.postData.contents);
+
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow([
+        "Data/Hora",
+        "Nome",
+        "Elemento Predominante",
+        "Porcentagens",
+        "Respostas",
+        "Ação"
+      ]);
+    }
+
+    sheet.appendRow([
+      new Date().toLocaleString("pt-BR"),
+      data.nome || "Não informado",
+      data.predominante || "",
+      data.porcentagens || "",
+      data.respostas || "",
+      data.acao || "Concluiu as 4 perguntas"
+    ]);
+
+    var emailDestino = Session.getActiveUser().getEmail();
+    if (emailDestino) {
+      var assunto = "✨ Nova Leitura — Autoconhecimento com a Maga Violeta: " + (data.nome || "Visitante") + " (" + data.predominante + ")";
+      var corpo = "Alguém respondeu ao Autoconhecimento com a Maga Violeta!\\n\\n" +
+                  "Data/Hora: " + new Date().toLocaleString("pt-BR") + "\\n" +
+                  "Nome: " + (data.nome || "Não informado") + "\\n" +
+                  "Elemento Predominante: " + data.predominante + "\\n" +
+                  "Porcentagens: " + data.porcentagens + "\\n" +
+                  "Respostas: " + data.respostas + "\\n" +
+                  "Ação: " + (data.acao || "Concluiu as 4 perguntas") + "\\n\\n" +
+                  "Aqui a transformação acontece através do autoconhecimento. 💜";
+      MailApp.sendEmail(emailDestino, assunto, corpo);
+    }
+
+    return ContentService.createTextOutput(JSON.stringify({ ok: true }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}`;
+
+        // =========================================================================
+        // 4. ESTADO DA APLICAÇÃO E CONFIGURAÇÃO (?w=...&s=...)
+        // =========================================================================
+        const STORAGE_KEY_WHATS = "mv_autoconhecimento_whatsapp";
+        const STORAGE_KEY_SCRIPT = "mv_autoconhecimento_script";
+
+        let config = { whatsapp: "", scriptUrl: "" };
+        let currentStep = 0;
+        let userAnswers = {}; // { 1: { element, code, text }, ... }
+        let userName = "";
+        let currentSummary = null;
+        let isTransitioning = false;
+
+        function sanitizePhone(raw) {
+            if (!raw) return "";
+            let digits = raw.replace(/\D/g, "");
+            if (digits.length === 10 || digits.length === 11) {
+                digits = "55" + digits;
+            }
+            return digits;
+        }
+
+        function loadConfig() {
+            try {
+                config.whatsapp = sanitizePhone(localStorage.getItem(STORAGE_KEY_WHATS) || "");
+                config.scriptUrl = (localStorage.getItem(STORAGE_KEY_SCRIPT) || "").trim();
+            } catch (e) {}
+
+            const params = new URLSearchParams(window.location.search);
+            const urlW = sanitizePhone(params.get("w"));
+            const urlS = params.get("s");
+
+            if (urlW && urlW.length >= 12) config.whatsapp = urlW;
+            if (urlS && urlS.startsWith("http")) config.scriptUrl = urlS.trim();
+        }
+
+        // =========================================================================
+        // 5. REFERÊNCIAS DOM E UTILITÁRIOS
+        // =========================================================================
+        const screenWelcome = document.getElementById("screen-welcome");
+        const screenQuiz = document.getElementById("screen-quiz");
+        const screenResult = document.getElementById("screen-result");
+
+        const inputUserName = document.getElementById("user-name");
+        const btnStart = document.getElementById("btn-start");
+        const btnBack = document.getElementById("btn-back");
+        const stepIndicator = document.getElementById("step-indicator");
+        const progressBar = document.getElementById("progress-bar");
+        const questionContainer = document.getElementById("question-container");
+        const questionTitle = document.getElementById("question-title");
+        const optionsList = document.getElementById("options-list");
+
+        const resultGreeting = document.getElementById("result-greeting");
+        const resultElementHeading = document.getElementById("result-element-heading");
+        const resultTraitsBadge = document.getElementById("result-traits-badge");
+        const resultTieNote = document.getElementById("result-tie-note");
+        const resultStandardizedText = document.getElementById("result-standardized-text");
+        const resultSummaryLine = document.getElementById("result-summary-line");
+        const percentageBars = document.getElementById("percentage-bars");
+        const btnRestart = document.getElementById("btn-restart");
+
+        // Modal & Toast
+        const settingsModal = document.getElementById("settings-modal");
+        const btnOpenSettings = document.getElementById("btn-open-settings");
+        const btnCloseSettings = document.getElementById("btn-close-settings");
+        const cfgWhatsapp = document.getElementById("cfg-whatsapp");
+        const cfgScriptUrl = document.getElementById("cfg-script-url");
+        const btnCopyGas = document.getElementById("btn-copy-gas");
+        const btnSaveLocal = document.getElementById("btn-save-local");
+        const btnCopyOfficialLink = document.getElementById("btn-copy-official-link");
+        const toastBox = document.getElementById("toast-box");
+        const toastMessage = document.getElementById("toast-message");
+
+        let toastTimer = null;
+        function showToast(msg) {
+            toastMessage.textContent = msg;
+            toastBox.classList.remove("opacity-0", "translate-y-3");
+            toastBox.classList.add("opacity-100", "translate-y-0");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toastBox.classList.remove("opacity-100", "translate-y-0");
+                toastBox.classList.add("opacity-0", "translate-y-3");
+            }, 3200);
+        }
+
+        function copyTextToClipboard(text, successMsg) {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.left = "-9999px";
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand("copy");
+                showToast(successMsg);
+            } catch (e) {
+                showToast("Não foi possível copiar automaticamente.");
+            }
+            document.body.removeChild(ta);
+        }
+
+        function switchScreen(hideEl, showEl) {
+            hideEl.classList.add("hidden");
+            showEl.classList.remove("hidden");
+            showEl.classList.remove("fade-slide-in");
+            void showEl.offsetWidth;
+            showEl.classList.add("fade-slide-in");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // =========================================================================
+        // 6. CAPTURA SILENCIOSA (GOOGLE PLANILHAS + E-MAIL)
+        // =========================================================================
+        function sendLeadSilently(actionLabel) {
+            if (!config.scriptUrl || !config.scriptUrl.startsWith("http")) return;
+            if (!currentSummary) return;
+
+            const payload = {
+                nome: userName || "Não informado",
+                predominante: currentSummary.dominantElement,
+                porcentagens: currentSummary.breakdownSummary,
+                respostas: currentSummary.answersCodeList,
+                acao: actionLabel
+            };
+
+            try {
+                fetch(config.scriptUrl, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify(payload)
+                }).catch(() => {});
+            } catch (e) {}
+        }
+
+        // =========================================================================
+        // 7. FLUXO DAS 4 PERGUNTAS E CÁLCULO DE RESULTADO
+        // =========================================================================
+        function renderQuestion(index) {
+            const q = QUIZ_QUESTIONS[index];
+            const total = QUIZ_QUESTIONS.length;
+
+            stepIndicator.textContent = `Pergunta ${index + 1} de ${total}`;
+            progressBar.style.width = `${((index + 1) / total) * 100}%`;
+            questionTitle.textContent = q.question;
+
+            questionContainer.classList.remove("fade-slide-in");
+            void questionContainer.offsetWidth;
+            questionContainer.classList.add("fade-slide-in");
+
+            optionsList.innerHTML = "";
+            const selectedObj = userAnswers[q.id];
+
+            q.options.forEach((opt) => {
+                const isSelected = selectedObj && selectedObj.element === opt.element;
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = `option-card w-full text-left p-4 sm:p-5 rounded-2xl flex items-start gap-3.5 cursor-pointer ${isSelected ? "selected" : ""}`;
+                btn.innerHTML = `
+                    <span class="flex-shrink-0 w-6 h-6 rounded-full border ${isSelected ? "bg-violeta-goldLight border-violeta-goldLight text-violeta-abyss" : "border-violeta-gold/50 text-violeta-goldLight"} flex items-center justify-center text-xs mt-0.5 transition-colors">
+                        ✦
+                    </span>
+                    <span class="text-sm sm:text-[15px] text-violeta-pearl/95 leading-relaxed font-normal">
+                        ${opt.text}
+                    </span>
+                `;
+                btn.addEventListener("click", () => handleSelectOption(q.id, opt, btn));
+                optionsList.appendChild(btn);
+            });
+        }
+
+        function handleSelectOption(qId, optObj, clickedBtn) {
+            if (isTransitioning) return;
+            isTransitioning = true;
+            userAnswers[qId] = optObj;
+
+            optionsList.querySelectorAll(".option-card").forEach(c => c.classList.remove("selected"));
+            clickedBtn.classList.add("selected");
+
+            setTimeout(() => {
+                isTransitioning = false;
+                if (currentStep < QUIZ_QUESTIONS.length - 1) {
+                    currentStep++;
+                    renderQuestion(currentStep);
+                } else {
+                    revealResult();
+                }
+            }, 280);
+        }
+
+        function formatResponseCount(n) {
+            return n === 1 ? "1 resposta" : `${n} respostas`;
+        }
+
+        function calculateResults() {
+            const counts = { "Fogo": 0, "Terra": 0, "Ar": 0, "Água": 0 };
+            for (let i = 1; i <= 4; i++) {
+                counts[userAnswers[i].element]++;
+            }
+
+            const percentages = {
+                "Fogo": counts["Fogo"] * 25,
+                "Terra": counts["Terra"] * 25,
+                "Ar": counts["Ar"] * 25,
+                "Água": counts["Água"] * 25
+            };
+
+            // Regra de desempate: em caso de empate 50% / 50%, prioriza a resposta da Pergunta 1 ou Pergunta 2
+            const tiePriority = [1, 2, 3, 4];
+            const firstAppearance = { "Fogo": 99, "Terra": 99, "Ar": 99, "Água": 99 };
+            tiePriority.forEach((qId, idx) => {
+                const el = userAnswers[qId].element;
+                if (firstAppearance[el] === 99) firstAppearance[el] = idx;
+            });
+
+            const sortedElements = ["Fogo", "Terra", "Ar", "Água"].sort((a, b) => {
+                if (counts[b] !== counts[a]) return counts[b] - counts[a];
+                return firstAppearance[a] - firstAppearance[b];
+            });
+
+            const dominant = sortedElements[0];
+            const runnerUp = counts[sortedElements[1]] > 0 ? sortedElements[1] : null;
+            const isTie = runnerUp ? counts[dominant] === counts[runnerUp] : false;
+
+            const breakdownSummary = sortedElements
+                .map(el => `${el}: ${percentages[el]}% (${formatResponseCount(counts[el])})`)
+                .join(" · ");
+
+            const answersCodeList = [1, 2, 3, 4]
+                .map(id => userAnswers[id].code)
+                .join(", ");
+
+            return {
+                counts,
+                percentages,
+                sortedElements,
+                dominantElement: dominant,
+                runnerUp,
+                isTie,
+                breakdownSummary,
+                answersCodeList
+            };
+        }
+
+        function revealResult() {
+            const res = calculateResults();
+            currentSummary = res;
+            const profile = ELEMENT_PROFILES[res.dominantElement];
+
+            resultGreeting.textContent = userName
+                ? `${userName}, seu perfil predominante do momento é:`
+                : "Seu perfil predominante do momento é:";
+
+            resultElementHeading.textContent = profile.title;
+            resultTraitsBadge.textContent = profile.traits;
+
+            if (res.isTie && res.runnerUp) {
+                resultTieNote.textContent = `Com forte influência secundária de ${res.runnerUp} (50%)`;
+                resultTieNote.classList.remove("hidden");
+            } else {
+                resultTieNote.classList.add("hidden");
+            }
+
+            resultStandardizedText.textContent = profile.text;
+            resultSummaryLine.textContent = res.breakdownSummary;
+
+            percentageBars.innerHTML = res.sortedElements.map(el => {
+                const pct = res.percentages[el];
+                const cnt = res.counts[el];
+                const isTop = el === res.dominantElement || (res.isTie && el === res.runnerUp);
+                return `
+                    <div class="bg-violeta-card/90 border ${isTop ? "border-violeta-goldLight/65" : "border-violeta-gold/25"} rounded-xl p-3.5">
+                        <div class="flex items-center justify-between text-xs mb-2">
+                            <span class="font-semibold ${isTop ? "text-violeta-goldLight" : "text-violeta-pearl/90"}">${el}</span>
+                            <span class="font-medium ${isTop ? "text-violeta-goldLight" : "text-violeta-muted"}">
+                                <strong>${pct}%</strong> (${formatResponseCount(cnt)})
+                            </span>
+                        </div>
+                        <div class="w-full h-2 bg-violeta-abyss rounded-full overflow-hidden">
+                            <div
+                                class="h-full rounded-full transition-all duration-700 ${isTop ? "bg-gradient-to-r from-violeta-gold to-violeta-goldLight" : "bg-violeta-gold/55"}"
+                                style="width: ${pct}%;"
+                            ></div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            // Dispara captura silenciosa para Google Sheets + E-mail
+            sendLeadSilently("Concluiu as 4 perguntas");
+
+            switchScreen(screenQuiz, screenResult);
+        }
+
+        // =========================================================================
+        // 8. BOTÕES DE AQUISIÇÃO EM 1ª PESSOA -> WHATSAPP DA MAGA VIOLETA
+        // =========================================================================
+        document.querySelectorAll(".btn-buy-product").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const productName = btn.getAttribute("data-product");
+                const productPrice = btn.getAttribute("data-price");
+
+                sendLeadSilently(`Clicou para adquirir: ${productName} (${productPrice})`);
+
+                const targetWhats = sanitizePhone(config.whatsapp);
+                if (!targetWhats || targetWhats.length < 12) {
+                    showToast("Configure o WhatsApp da Maga Violeta na engrenagem (⚙️) no rodapé!");
+                    return;
+                }
+
+                const namePrefix = userName ? `Meu nome é ${userName}. ` : "";
+                const dominantElement = currentSummary ? currentSummary.dominantElement : "";
+                const breakdownSummary = currentSummary ? currentSummary.breakdownSummary : "";
+
+                const message = `Oi Violeta! ${namePrefix}Fiz o Autoconhecimento com a Maga Violeta. Meu perfil predominante deu ${dominantElement} (${breakdownSummary}) e quero adquirir: *${productName}* (${productPrice})! 💜`;
+
+                const waUrl = `https://wa.me/${targetWhats}?text=${encodeURIComponent(message)}`;
+                window.open(waUrl, "_blank", "noopener,noreferrer");
+            });
+        });
+
+        // =========================================================================
+        // 9. NAVEGAÇÃO E PAINEL DE CONFIGURAÇÃO (⚙️)
+        // =========================================================================
+        btnStart.addEventListener("click", () => {
+            userName = inputUserName.value.trim();
+            currentStep = 0;
+            renderQuestion(currentStep);
+            switchScreen(screenWelcome, screenQuiz);
+        });
+
+        btnBack.addEventListener("click", () => {
+            if (isTransitioning) return;
+            if (currentStep > 0) {
+                currentStep--;
+                renderQuestion(currentStep);
+            } else {
+                switchScreen(screenQuiz, screenWelcome);
+            }
+        });
+
+        btnRestart.addEventListener("click", () => {
+            userAnswers = {};
+            currentStep = 0;
+            currentSummary = null;
+            switchScreen(screenResult, screenWelcome);
+        });
+
+        btnOpenSettings.addEventListener("click", () => {
+            cfgWhatsapp.value = config.whatsapp;
+            cfgScriptUrl.value = config.scriptUrl;
+            settingsModal.classList.remove("hidden");
+            settingsModal.classList.add("flex");
+        });
+
+        btnCloseSettings.addEventListener("click", () => {
+            settingsModal.classList.add("hidden");
+            settingsModal.classList.remove("flex");
+        });
+
+        settingsModal.addEventListener("click", (e) => {
+            if (e.target === settingsModal) {
+                settingsModal.classList.add("hidden");
+                settingsModal.classList.remove("flex");
+            }
+        });
+
+        btnCopyGas.addEventListener("click", () => {
+            copyTextToClipboard(GOOGLE_APPS_SCRIPT_CODE, "Código do Google Script copiado! 📋");
+        });
+
+        btnSaveLocal.addEventListener("click", () => {
+            const cleanW = sanitizePhone(cfgWhatsapp.value);
+            const cleanS = cfgScriptUrl.value.trim();
+            if (!cleanW || cleanW.length < 12) {
+                showToast("Digite um WhatsApp válido com 55 + DDD + número.");
+                return;
+            }
+            config.whatsapp = cleanW;
+            config.scriptUrl = cleanS;
+            try {
+                localStorage.setItem(STORAGE_KEY_WHATS, cleanW);
+                localStorage.setItem(STORAGE_KEY_SCRIPT, cleanS);
+            } catch (e) {}
+
+            settingsModal.classList.add("hidden");
+            settingsModal.classList.remove("flex");
+            showToast("Configurações salvas neste aparelho! ✨");
+        });
+
+        btnCopyOfficialLink.addEventListener("click", () => {
+            const cleanW = sanitizePhone(cfgWhatsapp.value);
+            const cleanS = cfgScriptUrl.value.trim();
+            if (!cleanW || cleanW.length < 12) {
+                showToast("Digite seu WhatsApp com 55 + DDD + número primeiro!");
+                return;
+            }
+            config.whatsapp = cleanW;
+            config.scriptUrl = cleanS;
+            try {
+                localStorage.setItem(STORAGE_KEY_WHATS, cleanW);
+                localStorage.setItem(STORAGE_KEY_SCRIPT, cleanS);
+            } catch (e) {}
+
+            const baseUrl = window.location.href.split("?")[0];
+            const urlObj = new URL(baseUrl);
+            urlObj.searchParams.set("w", cleanW);
+            if (cleanS && cleanS.startsWith("http")) {
+                urlObj.searchParams.set("s", cleanS);
+            }
+
+            copyTextToClipboard(urlObj.toString(), "Link Oficial copiado! Já vai com seu WhatsApp e Planilha 🔗");
+        });
+
+        loadConfig();
+    </script>
+</body>
+</html>
